@@ -44,7 +44,7 @@ function App() {
     formData.append("file", file);
 
     try {
-      const response = await fetch("http://onrender.com", {
+      const response = await fetch("https://onrender.com", {
         method: "POST",
         body: formData, // Browser automatically sets correct multi-part headers
       });
