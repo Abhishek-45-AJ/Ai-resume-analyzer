@@ -44,7 +44,7 @@ function App() {
     formData.append("file", file);
 
     try {
-      const response = await fetch("https://onrender.com", {
+      const response = await fetch("https://resume-analyzer-backend-qeph.onrender.com/api/analyze", {
         method: "POST",
         body: formData, 
       });
