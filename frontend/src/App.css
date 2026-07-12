@@ -1,0 +1,274 @@
+/* --- 🌓 Theme Color Tokens --- */
+:root {
+  --bg-global: #f8fafc;
+  --bg-card: #ffffff;
+  --text-primary: #0f172a;
+  --text-secondary: #64748b;
+  --border-color: #f1f5f9;
+  --dropzone-bg: #eef2ff;
+  --dropzone-border: #818cf8;
+}
+
+[data-theme='dark'] {
+  --bg-global: #0f172a;
+  --bg-card: #1e293b;
+  --text-primary: #f8fafc;
+  --text-secondary: #94a3b8;
+  --border-color: #334155;
+  --dropzone-bg: #1e1b4b;
+  --dropzone-border: #4f46e5;
+}
+
+/* --- Global Overrides --- */
+body {
+  margin: 0;
+  padding: 0;
+  background-color: var(--bg-global);
+  color: var(--text-primary);
+  font-family: 'Inter', system-ui, -apple-system, sans-serif;
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+/* --- Sticky Top Header --- */
+.sticky-header {
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  background-color: #4f46e5; 
+  padding: 15px 30px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+}
+
+.logo-clickable {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  text-decoration: none;
+  cursor: pointer;
+  color: #ffffff;
+  font-weight: 800;
+  font-size: 1.3rem;
+}
+
+/* --- White Circle Wrapper Container --- */
+.logo-circle-wrapper {
+  width: 42px;               /* Defines the size of the circle background */
+  height: 42px;
+  background-color: #ffffff; /* Crisp white background backdrop */
+  border-radius: 50%;        /* Forces the container to form a perfect circle */
+  display: flex;
+  align-items: center;       /* Centers the logo image vertically */
+  justify-content: center;   /* Centers the logo image horizontally */
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.08); /* Gives the circle a slight professional depth */
+  flex-shrink: 0;            /* Prevents the circle from squeezing on smaller displays */
+}
+
+.logo-img {
+  height: 32px;        /* Restricts logo height to prevent layout stretching */
+  width: auto;         /* Automatically balances width proportions */
+  object-fit: contain; /* Prevents image compression or distortion */
+  display: inline-block;
+}
+
+
+.header-title-container {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+}
+
+.header-title {
+  margin: 0;
+  color: #ffffff;
+  font-size: 1.6rem;
+  font-weight: 700;
+}
+
+/* --- Theme Toggle Switch Button --- */
+.theme-toggle-btn {
+  background: rgba(255, 255, 255, 0.2);
+  border: 1px solid rgba(255, 255, 255, 0.4);
+  color: #ffffff;
+  padding: 8px 16px;
+  border-radius: 20px;
+  font-size: 0.9rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.theme-toggle-btn:hover {
+  background: rgba(255, 255, 255, 0.3);
+  transform: scale(1.05);
+}
+
+/* --- Main Layout --- */
+.main-layout {
+  max-width: 1000px;
+  margin: 40px auto;
+  padding: 0 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 35px;
+}
+
+.subtitle {
+  text-align: center;
+  color: var(--text-secondary);
+  margin-top: -15px;
+  font-size: 1.05rem;
+}
+
+/* --- Upload Form --- */
+.upload-card {
+  background-color: var(--bg-card);
+  padding: 30px;
+  border-radius: 12px;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.02);
+  transition: background-color 0.3s ease;
+}
+
+.file-dropzone {
+  border: 2px dashed var(--dropzone-border);
+  border-radius: 8px;
+  padding: 40px 20px;
+  text-align: center;
+  background-color: var(--dropzone-bg);
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.file-label {
+  font-size: 1.1rem;
+  color: #818cf8;
+  font-weight: 600;
+}
+
+[data-theme='dark'] .file-label {
+  color: #a5b4fc;
+}
+
+.error-message {
+  color: #ef4444;
+  margin-top: 15px;
+  text-align: center;
+}
+
+.submit-btn {
+  width: 100%;
+  margin-top: 20px;
+  background-color: #4f46e5;
+  color: #ffffff;
+  border: none;
+  padding: 14px;
+  border-radius: 8px;
+  font-size: 1.1rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.submit-btn:disabled {
+  background-color: #94a3b8;
+  cursor: not-allowed;
+}
+
+/* --- Dashboard Results Cards --- */
+.results-row {
+  display: flex;
+  gap: 25px;
+}
+
+.left-block, .right-block {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+
+.dashboard-card {
+  background-color: var(--bg-card);
+  padding: 30px;
+  border-radius: 12px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.03);
+  box-sizing: border-box;
+  transition: background-color 0.3s ease;
+}
+
+.score-flex-box {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  height: 100%;
+}
+
+.score-circle {
+  width: 120px;
+  height: 120px;
+  border-radius: 50%;
+  background-color: #f0fdf4;
+  border: 4px solid #16a34a;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-top: 15px;
+}
+
+[data-theme='dark'] .score-circle {
+  background-color: #064e3b;
+  border-color: #22c55e;
+}
+
+.score-num {
+  font-size: 2.5rem;
+  font-weight: 800;
+  color: #16a34a;
+}
+
+[data-theme='dark'] .score-num {
+  color: #22c55e;
+}
+
+.score-max {
+  font-size: 1rem;
+  color: #64748b;
+  align-self: flex-end;
+  margin-bottom: 26px;
+}
+
+.card-title {
+  font-size: 1.25rem;
+  color: var(--text-primary);
+  margin: 0 0 12px 0;
+  padding-bottom: 8px;
+  border-bottom: 2px solid var(--border-color);
+}
+
+.green-border { border-bottom-color: #16a34a; }
+.red-border { border-bottom-color: #dc2626; }
+
+.card-text {
+  line-height: 1.6;
+  color: var(--text-primary);
+  margin: 0;
+  opacity: 0.9;
+}
+
+.feedback-list {
+  list-style-type: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.list-item-ok {
+  color: var(--text-primary);
+  font-size: 0.98rem;
+}
